@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice generator — PackVantage (internal)</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#14201c; --muted:#5c6a62; --line:#d8d0c2; --accent:#b9532b; --paper:#f7f2e8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Inter",sans-serif; background:#e9e2d5; color:var(--ink); font-size:14px; line-height:1.6; }
+  .toolbar { max-width:900px; margin:0 auto; padding:22px 20px 8px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .toolbar h1 { font-family:"Fraunces",serif; font-weight:500; font-size:22px; }
+  .toolbar p { font-size:11px; color:var(--muted); }
+  .toolbar button { background:var(--ink); color:#fff; border:0; padding:12px 20px; cursor:pointer; font-size:13px; }
+  .toolbar button:hover { background:#1f5c4d; }
+  .layout { max-width:900px; margin:0 auto 40px; padding:0 20px; display:grid; grid-template-columns:340px 1fr; gap:20px; align-items:start; }
+  .form { background:#fff; border:1px solid var(--line); padding:18px; position:sticky; top:20px; }
+  .form h2 { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:14px 0 8px; }
+  .form h2:first-child { margin-top:0; }
+  .field { display:flex; flex-direction:column; gap:4px; margin-bottom:8px; }
+  .field label { font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .field input, .field select, .field textarea { border:1px solid var(--line); padding:8px 9px; font:inherit; font-size:12px; outline:none; width:100%; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color:var(--accent); }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .invoice { background:#fff; padding:48px 46px; min-height:1120px; box-shadow:0 8px 30px rgba(20,32,28,.08); }
+  .inv-head { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; }
+  .inv-brand { font-family:"Fraunces",serif; font-size:26px; letter-spacing:.02em; }
+  .inv-brand svg { width:30px; height:30px; display:inline-block; vertical-align:-6px; margin-right:8px; }
+  .inv-tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+  .inv-meta { text-align:right; font-size:12px; }
+  .inv-meta h2 { font-family:"Fraunces",serif; font-size:30px; font-weight:500; letter-spacing:.04em; margin-bottom:8px; }
+  .inv-meta div { color:var(--muted); }
+  .parties { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin:38px 0 26px; }
+  .parties h3 { font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .parties p { font-size:13px; line-height:1.7; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th { text-align:left; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--line); padding:10px 6px; }
+  th:last-child, td:last-child { text-align:right; }
+  td { padding:14px 6px; border-bottom:1px solid #eee7da; font-size:13px; vertical-align:top; }
+  .desc { color:var(--muted); font-size:11.5px; margin-top:4px; }
+  .totals { margin-left:auto; width:300px; margin-top:20px; }
+  .totals div { display:flex; justify-content:space-between; padding:7px 0; font-size:13px; }
+  .totals .grand { border-top:1px solid var(--ink); margin-top:6px; padding-top:10px; font-size:17px; font-family:"Fraunces",serif; }
+  .totals .due { background:var(--paper); padding:10px; font-weight:600; }
+  .paybox { margin-top:34px; border:1px solid var(--line); padding:18px 20px; background:#fbf8f1; }
+  .paybox h3 { font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
+  .paybox .row { display:flex; justify-content:space-between; gap:20px; font-size:12px; padding:4px 0; }
+  .paybox .row span:first-child { color:var(--muted); }
+  .terms { margin-top:26px; font-size:10.5px; line-height:1.8; color:var(--muted); }
+  .terms strong { color:var(--ink); }
+  .sign { margin-top:34px; font-size:10px; color:var(--muted); }
+  @media print {
+    body { background:#fff; }
+    .toolbar, .form { display:none !important; }
+    .layout { display:block; max-width:none; margin:0; padding:0; }
+    .invoice { box-shadow:none; padding:34px 38px; min-height:0; }
+    @page { size:A4; margin:14mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h1>Invoice generator</h1>
+    <p>Internal tool · print to PDF · not indexed</p>
+  </div>
+  <button type="button" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<div class="layout">
+  <form class="form" id="controls" autocomplete="off">
+    <h2>Invoice</h2>
+    <div class="two">
+      <div class="field"><label>Invoice no.</label><input id="invNo" value=""></div>
+      <div class="field"><label>Date</label><input id="invDate" type="date"></div>
+    </div>
+    <div class="field"><label>Due</label><input id="dueDate" value="On receipt"></div>
+    <div class="field"><label>Reference (optional)</label><input id="ref" placeholder="RFQ / PO number"></div>
+
+    <h2>Bill to</h2>
+    <div class="field"><label>Company</label><input id="bCompany" value="Sample Brand Co."></div>
+    <div class="field"><label>Contact name</label><input id="bName" value="Jane Doe"></div>
+    <div class="field"><label>Email</label><input id="bEmail" value="buyer@example.com"></div>
+    <div class="field"><label>Country</label><input id="bCountry" value="United States"></div>
+
+    <h2>Line item</h2>
+    <div class="field"><label>Service</label>
+      <select id="service">
+        <option value="Supplier Shortlist">Supplier Shortlist — $199</option>
+        <option value="Sample Sprint">Sample Sprint — $399 + costs</option>
+        <option value="Full Sourcing">Full Sourcing — 5% (min $499)</option>
+        <option value="Factory Audit">Factory Audit — $399 + costs</option>
+        <option value="Custom">Custom</option>
+      </select>
+    </div>
+    <div class="field"><label>Description</label><textarea id="desc" rows="3">Five vetted packaging factories, itemised quotes, MOQs, lead times and a written recommendation. Delivered within 10 business days of payment confirmation.</textarea></div>
+    <div class="two">
+      <div class="field"><label>Qty</label><input id="qty" type="number" value="1" min="1" step="1"></div>
+      <div class="field"><label>Unit price USD</label><input id="price" type="number" value="199" min="0" step="1"></div>
+    </div>
+    <div class="field"><label>Deposit %</label><input id="deposit" type="number" value="100" min="0" max="100" step="5"></div>
+
+    <h2>Notes</h2>
+    <div class="field"><label>Terms / note</label><textarea id="note" rows="3">Work starts after payment is confirmed. The shortlist fee is refunded if five suitable factories cannot be delivered.</textarea></div>
+  </form>
+
+  <article class="invoice" id="invoice">
+    <div class="inv-head">
+      <div>
+        <div class="inv-brand">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24V14a12 12 0 0 1 24 0v10" stroke="currentColor" stroke-width="1.6"/><path d="M9 24v-9a7 7 0 0 1 14 0v9" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="13" y="18" width="6" height="6" fill="currentColor"/></svg>
+          PackVantage
+        </div>
+        <p class="inv-tag">China sourcing · custom packaging</p>
+        <p style="font-size:11px;color:#5c6a62;margin-top:8px">Shanghai, China · z1302065902@gmail.com</p>
+      </div>
+      <div class="inv-meta">
+        <h2>INVOICE</h2>
+        <div id="mInvNo">PV-20261204-001</div>
+        <div id="mDate">4 December 2026</div>
+        <div id="mDue">Due on receipt</div>
+        <div id="mRef" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="parties">
+      <div>
+        <h3>Bill to</h3>
+        <p><strong id="mCompany">Sample Brand Co.</strong></p>
+        <p id="mName">Jane Doe</p>
+        <p id="mEmail">buyer@example.com</p>
+        <p id="mCountry">United States</p>
+      </div>
+      <div>
+        <h3>Service</h3>
+        <p id="mService">Supplier Shortlist</p>
+        <p id="mRefLabel" style="font-size:11px;color:#5c6a62"></p>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Description</th><th>Qty</th><th>Unit</th><th>Amount</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong id="mTitle">Supplier Shortlist</strong><div class="desc" id="mDesc">Five vetted packaging factories…</div></td>
+          <td id="mQty">1</td>
+          <td id="mUnit">$199.00</td>
+          <td id="mAmount">$199.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <div><span>Subtotal</span><span id="mSubtotal">$199.00</span></div>
+      <div><span>Total</span><span id="mTotal">$199.00</span></div>
+      <div class="due"><span id="mDueLabel">Due now (100%)</span><span id="mDueAmount">$199.00</span></div>
+      <div id="mBalanceRow" style="display:none"><span>Balance before shipment</span><span id="mBalance">$0.00</span></div>
+    </div>
+
+    <div class="paybox">
+      <h3>Payment · Payoneer</h3>
+      <div class="row"><span>Send to</span><strong>z1302065902@gmail.com</strong></div>
+      <div class="row"><span>Account name</span><strong>Zhou Shunyao</strong></div>
+      <div class="row"><span>Currency</span><strong>USD</strong></div>
+      <div class="row"><span>Reference</span><strong id="mPayRef">PV-20261204-001</strong></div>
+      <div class="row"><span>Confirmation</span><strong>Within 24 hours</strong></div>
+    </div>
+
+    <div class="terms">
+      <p><strong>Terms.</strong> Payment by Payoneer transfer only. Work starts after payment is confirmed. Please reply with the Payoneer transaction ID. The shortlist fee is refundable if five suitable factories cannot be delivered; sample, courier and third-party inspection costs are passed through at cost and are not refundable once incurred.</p>
+      <p style="margin-top:8px" id="mNote"></p>
+      <p style="margin-top:14px">This is a sourcing service, not a factory, customs broker or a promise of any commercial outcome. Never send card details.</p>
+    </div>
+    <p class="sign">Issued by PackVantage · Shanghai, China · z1302065902@gmail.com</p>
+  </article>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (n) => '$' + (Math.round(n * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dateFmt = (value) => {
+  const d = value ? new Date(value + 'T12:00:00') : new Date();
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+const pad = (n) => String(n).padStart(2, '0');
+const today = new Date();
+$('invNo').value = `PV-${today.getFullYear()}${pad(today.getMonth() + 1)}${pad(today.getDate())}-001`;
+$('invDate').value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+
+function sync() {
+  const qty = Math.max(1, Number($('qty').value) || 1);
+  const price = Math.max(0, Number($('price').value) || 0);
+  const dep = Math.min(100, Math.max(0, Number($('deposit').value) || 0));
+  const total = qty * price;
+  const due = total * dep / 100;
+  const balance = total - due;
+  const invNo = $('invNo').value.trim() || 'PV-DRAFT';
+
+  $('mInvNo').textContent = invNo;
+  $('mDate').textContent = dateFmt($('invDate').value);
+  $('mDue').textContent = $('dueDate').value.trim() ? 'Due: ' + $('dueDate').value.trim() : 'Due on receipt';
+  const ref = $('ref').value.trim();
+  $('mRef').style.display = ref ? 'block' : 'none';
+  $('mRef').textContent = ref ? 'Ref: ' + ref : '';
+  $('mRefLabel').textContent = ref ? 'Client reference: ' + ref : '';
+
+  $('mCompany').textContent = $('bCompany').value || '—';
+  $('mName').textContent = $('bName').value || '';
+  $('mEmail').textContent = $('bEmail').value || '';
+  $('mCountry').textContent = $('bCountry').value || '';
+
+  $('mService').textContent = $('service').value;
+  $('mTitle').textContent = $('service').value;
+  $('mDesc').textContent = $('desc').value || '';
+  $('mQty').textContent = qty;
+  $('mUnit').textContent = money(price);
+  $('mAmount').textContent = money(total);
+  $('mSubtotal').textContent = money(total);
+  $('mTotal').textContent = money(total);
+  $('mDueLabel').textContent = dep >= 100 ? 'Due now (100%)' : `Due now (${dep}%)`;
+  $('mDueAmount').textContent = money(due);
+  $('mBalanceRow').style.display = dep < 100 && dep > 0 ? 'flex' : 'none';
+  $('mBalance').textContent = money(balance);
+  $('mPayRef').textContent = invNo;
+  $('mNote').textContent = $('note').value || '';
+}
+document.querySelectorAll('#controls input, #controls select, #controls textarea').forEach((el) => {
+  el.addEventListener('input', sync);
+  el.addEventListener('change', sync);
+});
+sync();
+</script>
+</body>
+</html>

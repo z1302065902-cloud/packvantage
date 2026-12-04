@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay by Payoneer — PackVantage</title>
+<meta name="description" content="How to pay a PackVantage invoice by Payoneer: three steps, the account to send to, confirmation time, fees and refund policy.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+  .pay-hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+  .pay-hero h1 { max-width: 760px; }
+  .pay-hero p { margin-top: 16px; max-width: 620px; color: var(--muted); font-size: 16px; }
+  .pay-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
+  .steps-list { list-style: none; counter-reset: step; display: grid; gap: 18px; }
+  .steps-list li { counter-increment: step; position: relative; padding-left: 46px; }
+  .steps-list li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--font-display); color: var(--accent); font-size: 14px; }
+  .steps-list h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+  .steps-list p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .pay-card { background: var(--card); border: 1px solid var(--line); padding: 28px; }
+  .pay-card h2 { font-size: 24px; }
+  .pay-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .pay-row:last-of-type { border-bottom: 0; }
+  .pay-row span:first-child { color: var(--muted); }
+  .pay-row strong { font-weight: 500; text-align: right; word-break: break-all; }
+  .pay-note { margin-top: 18px; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+  .pay-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pay-faq { margin-top: 22px; display: grid; gap: 10px; }
+  .pay-faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+  .pay-faq summary { cursor: pointer; font-size: 13px; font-weight: 500; }
+  .pay-faq p { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  @media (max-width: 860px) { .pay-grid { grid-template-columns: 1fr; gap: 30px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24V14a12 12 0 0 1 24 0v10" stroke="currentColor" stroke-width="1.6"/><path d="M9 24v-9a7 7 0 0 1 14 0v9" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="13" y="18" width="6" height="6" fill="currentColor"/></svg>
+      <span>Pack<b>Vantage</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../#services">Services</a>
+      <a href="../#process">Process</a>
+      <a href="../#pricing">Pricing</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="Language">
+        <a href="./" class="is-on">EN</a>
+        <a href="../ja/pay/">日本語</a>
+        <a href="../ko/pay/">한국어</a>
+      </div>
+      <a class="btn btn--small btn--accent" href="../#quote">Request a shortlist</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="pay-hero">
+  <div class="wrap">
+    <p class="eyebrow">Payment</p>
+    <h1>Pay your invoice by <em>Payoneer.</em></h1>
+    <p>We send a Payoneer invoice with a fixed reference. You send the USD amount to our Payoneer email, reply with the transaction ID, and we start the work within 24 hours of confirmation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap pay-grid">
+    <div>
+      <p class="kicker">Three steps</p>
+      <ol class="steps-list">
+        <li>
+          <h3>Check the invoice.</h3>
+          <p>Your invoice shows the service, the amount in USD, the 50/50 schedule (where applicable) and a payment reference such as <strong>PV-20261204-001</strong>. Reply if anything looks wrong before paying.</p>
+        </li>
+        <li>
+          <h3>Send the amount in Payoneer.</h3>
+          <p>In Payoneer choose <strong>Send</strong> → <strong>To a Payoneer user</strong> → enter the email below. Put the invoice reference in the note. Transfers between Payoneer users are normally free; any currency conversion is shown by Payoneer before you confirm.</p>
+        </li>
+        <li>
+          <h3>Reply with the transaction ID.</h3>
+          <p>Send us the Payoneer transaction ID (or a screenshot). We confirm manually and start within one business day. The shortlist clock starts when payment is confirmed, not when the invoice is issued.</p>
+        </li>
+      </ol>
+
+      <div class="pay-faq">
+        <details open><summary>Do you accept cards or PayPal?</summary><p>No. PackVantage is paid by Payoneer invoice only. We never ask for card details, CVV or bank passwords.</p></details>
+        <details><summary>Who pays the transfer fee?</summary><p>Payoneer's send fee (if any) is paid by the sender. We do not add a card or platform surcharge. The invoice amount is the amount we must receive.</p></details>
+        <details><summary>What is the refund policy?</summary><p>The $199 supplier shortlist is refunded in full if we cannot deliver five factories that meet your brief. Sample costs, courier fees and third-party inspection fees are paid at cost and are not refundable once incurred.</p></details>
+        <details><summary>Can I pay a deposit?</summary><p>For Full Sourcing (5%, min $499), we invoice 50% to start and 50% before shipment. For the $199 shortlist and $399 audit, payment is in full up front.</p></details>
+      </div>
+    </div>
+
+    <aside class="pay-card">
+      <h2>Payment details</h2>
+      <div class="pay-row"><span>Method</span><strong>Payoneer transfer</strong></div>
+      <div class="pay-row"><span>Send to</span><strong>z1302065902@gmail.com</strong></div>
+      <div class="pay-row"><span>Account name</span><strong>Zhou Shunyao</strong></div>
+      <div class="pay-row"><span>Currency</span><strong>USD</strong></div>
+      <div class="pay-row"><span>Reference</span><strong>Your invoice number</strong></div>
+      <div class="pay-row"><span>Confirmation</span><strong>Within 24 hours</strong></div>
+      <div class="pay-actions">
+        <a class="btn btn--accent" href="mailto:z1302065902@gmail.com?subject=PackVantage%20invoice%20request">Request an invoice</a>
+        <a class="btn btn--ghost" href="../#quote">Send a brief</a>
+      </div>
+      <p class="pay-note">This page is a payment instruction, not a checkout. Never send card details. If you receive different bank details by email, verify them with us before paying — we will never change account details without a video call or a signed amendment.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span id="year">2026</span> PackVantage. Sourcing service, not a factory or customs broker.</span>
+      <span><a href="../">Back to site</a></span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

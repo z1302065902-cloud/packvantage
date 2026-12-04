@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payoneer でのお支払い — PackVantage</title>
+<meta name="description" content="PackVantage の請求書を Payoneer で支払う方法：3ステップ、送金先、確認時間、手数料、返金規定。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css">
+<style>
+  body { font-family: "Inter", "Noto Sans JP", system-ui, sans-serif; }
+  h1, h2, h3, .brand { font-family: "Fraunces", "Noto Serif JP", serif; }
+  .pay-hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+  .pay-hero h1 { max-width: 760px; }
+  .pay-hero p { margin-top: 16px; max-width: 620px; color: var(--muted); font-size: 16px; }
+  .pay-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
+  .steps-list { list-style: none; counter-reset: step; display: grid; gap: 18px; }
+  .steps-list li { counter-increment: step; position: relative; padding-left: 46px; }
+  .steps-list li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--font-display); color: var(--accent); font-size: 14px; }
+  .steps-list h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+  .steps-list p { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .pay-card { background: var(--card); border: 1px solid var(--line); padding: 28px; }
+  .pay-card h2 { font-size: 24px; }
+  .pay-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .pay-row:last-of-type { border-bottom: 0; }
+  .pay-row span:first-child { color: var(--muted); }
+  .pay-row strong { font-weight: 500; text-align: right; word-break: break-all; }
+  .pay-note { margin-top: 18px; font-size: 11.5px; line-height: 1.8; color: var(--muted); }
+  .pay-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pay-faq { margin-top: 22px; display: grid; gap: 10px; }
+  .pay-faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+  .pay-faq summary { cursor: pointer; font-size: 13px; font-weight: 500; }
+  .pay-faq p { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+  @media (max-width: 860px) { .pay-grid { grid-template-columns: 1fr; gap: 30px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24V14a12 12 0 0 1 24 0v10" stroke="currentColor" stroke-width="1.6"/><path d="M9 24v-9a7 7 0 0 1 14 0v9" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="13" y="18" width="6" height="6" fill="currentColor"/></svg>
+      <span>Pack<b>Vantage</b></span>
+    </a>
+    <nav class="nav" aria-label="メイン">
+      <a href="../#services">サービス</a>
+      <a href="../#process">進め方</a>
+      <a href="../#pricing">料金</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="言語">
+        <a href="../../pay/">EN</a>
+        <a href="./" class="is-on">日本語</a>
+        <a href="../../ko/pay/">한국어</a>
+      </div>
+      <a class="btn btn--small btn--accent" href="../#quote">短リストを依頼</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="pay-hero">
+  <div class="wrap">
+    <p class="eyebrow">お支払い</p>
+    <h1>請求書は <em>Payoneer</em> でお支払いください。</h1>
+    <p>固定の参照番号付きで Payoneer の請求書をお送りします。指定の Payoneer メールアドレスへ USD を送金し、取引 ID をご返信ください。確認後 24 時間以内に着手します。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap pay-grid">
+    <div>
+      <p class="kicker">3ステップ</p>
+      <ol class="steps-list">
+        <li><h3>請求書を確認</h3><p>サービス、USD 金額、50/50 の支払区分（該当する場合）、<strong>PV-20261204-001</strong> のような参照番号を確認します。不明点があれば支払い前にご連絡ください。</p></li>
+        <li><h3>Payoneer で送金</h3><p>Payoneer で <strong>送金</strong> → <strong>Payoneer ユーザーへ</strong> を選び、下記メールアドレスを入力します。メモに請求書の参照番号を入れてください。Payoneer ユーザー間の送金は通常無料です。為替換算は確定前に Payoneer が表示します。</p></li>
+        <li><h3>取引 ID を返信</h3><p>Payoneer の取引 ID（または画面写真）をお送りください。手動で確認し、1営業日以内に着手します。短リストの期間は、請求書の発行日ではなく入金確認日から始まります。</p></li>
+      </ol>
+
+      <div class="pay-faq">
+        <details open><summary>カードや PayPal は使えますか？</summary><p>いいえ。PackVantage は Payoneer 請求書のみです。カード番号、CVV、銀行パスワードは一切お尋ねしません。</p></details>
+        <details><summary>送金手数料は誰が負担しますか？</summary><p>Payoneer の送金手数料（発生する場合）は送金者負担です。カードやプラットフォームの追加手数料はいただきません。請求書の金額が当方の受取額です。</p></details>
+        <details><summary>返金規定は？</summary><p>$199 のサプライヤー短リストは、ご要望に合う5社を提供できない場合に全額返金します。サンプル代、クーリエ代、第三者検品費は実費であり、発生後の返金はできません。</p></details>
+        <details><summary>手付金は可能ですか？</summary><p>量産管理（5%、最低 $499）は着手時50%、出荷前50%です。$199 短リストと $399 監査は前払いです。</p></details>
+      </div>
+    </div>
+
+    <aside class="pay-card">
+      <h2>お支払い先</h2>
+      <div class="pay-row"><span>方法</span><strong>Payoneer 送金</strong></div>
+      <div class="pay-row"><span>送金先</span><strong>z1302065902@gmail.com</strong></div>
+      <div class="pay-row"><span>口座名義</span><strong>Zhou Shunyao</strong></div>
+      <div class="pay-row"><span>通貨</span><strong>USD</strong></div>
+      <div class="pay-row"><span>参照番号</span><strong>請求書番号</strong></div>
+      <div class="pay-row"><span>確認</span><strong>24時間以内</strong></div>
+      <div class="pay-actions">
+        <a class="btn btn--accent" href="mailto:z1302065902@gmail.com?subject=PackVantage%20invoice%20request">請求書を依頼</a>
+        <a class="btn btn--ghost" href="../#quote">仕様を送る</a>
+      </div>
+      <p class="pay-note">このページは支払い案内であり、オンライン決済ではありません。カード情報は送らないでください。メールで異なる銀行情報が届いた場合は、支払い前に必ず確認してください。当方がビデオ通話または署名済み変更なしに口座情報を変更することはありません。</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span id="year">2026</span> PackVantage. 調達サービスであり、工場・通関業者ではありません。</span>
+      <span><a href="../../">サイトに戻る</a></span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payoneer 결제 — PackVantage</title>
+<meta name="description" content="PackVantage 인보이스를 Payoneer로 결제하는 방법: 3단계, 송금 계정, 확인 시간, 수수료, 환불 정책.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css">
+<style>
+  body { font-family: "Inter", "Noto Sans KR", system-ui, sans-serif; }
+  h1, h2, h3, .brand { font-family: "Fraunces", "Noto Serif KR", serif; }
+  .pay-hero { padding: 72px 0 48px; border-bottom: 1px solid var(--line); }
+  .pay-hero h1 { max-width: 760px; }
+  .pay-hero p { margin-top: 16px; max-width: 620px; color: var(--muted); font-size: 16px; }
+  .pay-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
+  .steps-list { list-style: none; counter-reset: step; display: grid; gap: 18px; }
+  .steps-list li { counter-increment: step; position: relative; padding-left: 46px; }
+  .steps-list li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 2px; font-family: var(--font-display); color: var(--accent); font-size: 14px; }
+  .steps-list h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+  .steps-list p { font-size: 13.5px; color: var(--muted); line-height: 1.8; }
+  .pay-card { background: var(--card); border: 1px solid var(--line); padding: 28px; }
+  .pay-card h2 { font-size: 24px; }
+  .pay-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+  .pay-row:last-of-type { border-bottom: 0; }
+  .pay-row span:first-child { color: var(--muted); }
+  .pay-row strong { font-weight: 500; text-align: right; word-break: break-all; }
+  .pay-note { margin-top: 18px; font-size: 11.5px; line-height: 1.8; color: var(--muted); }
+  .pay-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pay-faq { margin-top: 22px; display: grid; gap: 10px; }
+  .pay-faq details { border-top: 1px solid var(--line); padding: 12px 0; }
+  .pay-faq summary { cursor: pointer; font-size: 13px; font-weight: 500; }
+  .pay-faq p { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+  @media (max-width: 860px) { .pay-grid { grid-template-columns: 1fr; gap: 30px; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24V14a12 12 0 0 1 24 0v10" stroke="currentColor" stroke-width="1.6"/><path d="M9 24v-9a7 7 0 0 1 14 0v9" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="13" y="18" width="6" height="6" fill="currentColor"/></svg>
+      <span>Pack<b>Vantage</b></span>
+    </a>
+    <nav class="nav" aria-label="메뉴">
+      <a href="../#services">서비스</a>
+      <a href="../#process">진행 방식</a>
+      <a href="../#pricing">가격</a>
+      <a href="../#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" aria-label="언어">
+        <a href="../../pay/">EN</a>
+        <a href="../../ja/pay/">日本語</a>
+        <a href="./" class="is-on">한국어</a>
+      </div>
+      <a class="btn btn--small btn--accent" href="../#quote">숏리스트 요청</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="pay-hero">
+  <div class="wrap">
+    <p class="eyebrow">결제</p>
+    <h1>인보이스는 <em>Payoneer</em>로 결제합니다.</h1>
+    <p>고정 참조번호가 포함된 Payoneer 인보이스를 보내드립니다. 지정된 Payoneer 이메일로 USD를 송금하고 거래 ID를 회신해 주세요. 확인 후 24시간 이내에 착수합니다.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap pay-grid">
+    <div>
+      <p class="kicker">3단계</p>
+      <ol class="steps-list">
+        <li><h3>인보이스 확인</h3><p>서비스, USD 금액, 50/50 분할(해당 시), <strong>PV-20261204-001</strong> 형식의 참조번호를 확인합니다. 이상이 있으면 결제 전에 알려주세요.</p></li>
+        <li><h3>Payoneer로 송금</h3><p>Payoneer에서 <strong>송금</strong> → <strong>Payoneer 사용자에게</strong>를 선택하고 아래 이메일을 입력합니다. 메모에 인보이스 참조번호를 적어 주세요. Payoneer 사용자 간 송금은 보통 무료이며, 환전은 확정 전에 Payoneer가 표시합니다.</p></li>
+        <li><h3>거래 ID 회신</h3><p>Payoneer 거래 ID(또는 화면 캡처)를 보내주세요. 수동으로 확인한 뒤 영업일 기준 1일 이내에 시작합니다. 숏리스트 기간은 인보이스 발행일이 아니라 입금 확인일부터 계산합니다.</p></li>
+      </ol>
+
+      <div class="pay-faq">
+        <details open><summary>카드나 PayPal도 되나요?</summary><p>아니요. PackVantage는 Payoneer 인보이스만 사용합니다. 카드 번호, CVV, 은행 비밀번호는 절대 요청하지 않습니다.</p></details>
+        <details><summary>송금 수수료는 누가 내나요?</summary><p>Payoneer 송금 수수료(있는 경우)는 보내는 분이 부담합니다. 카드나 플랫폼 추가 수수료는 받지 않습니다. 인보이스 금액이 저희가 받아야 할 금액입니다.</p></details>
+        <details><summary>환불 정책은?</summary><p>$199 숏리스트는 요청에 맞는 5개 공장을 제공하지 못하면 전액 환불합니다. 샘플비, 택배비, 제3자 검품비는 실비이며 발생 후 환불되지 않습니다.</p></details>
+        <details><summary>계약금으로 나눌 수 있나요?</summary><p>양산 관리(5%, 최소 $499)는 착수 시 50%, 출고 전 50%입니다. $199 숏리스트와 $399 감사는 선불입니다.</p></details>
+      </div>
+    </div>
+
+    <aside class="pay-card">
+      <h2>결제 정보</h2>
+      <div class="pay-row"><span>방법</span><strong>Payoneer 송금</strong></div>
+      <div class="pay-row"><span>받는 곳</span><strong>z1302065902@gmail.com</strong></div>
+      <div class="pay-row"><span>예금주</span><strong>Zhou Shunyao</strong></div>
+      <div class="pay-row"><span>통화</span><strong>USD</strong></div>
+      <div class="pay-row"><span>참조번호</span><strong>인보이스 번호</strong></div>
+      <div class="pay-row"><span>확인</span><strong>24시간 이내</strong></div>
+      <div class="pay-actions">
+        <a class="btn btn--accent" href="mailto:z1302065902@gmail.com?subject=PackVantage%20invoice%20request">인보이스 요청</a>
+        <a class="btn btn--ghost" href="../#quote">사양 보내기</a>
+      </div>
+      <p class="pay-note">이 페이지는 결제 안내이며 온라인 결제가 아닙니다. 카드 정보를 보내지 마세요. 이메일로 다른 은행 정보를 받으면 결제 전에 반드시 확인하세요. 저희는 영상 통화나 서명된 변경 없이 계좌 정보를 바꾸지 않습니다.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__bottom" style="margin-top:0;border-top:0;padding-top:0">
+      <span>© <span id="year">2026</span> PackVantage. 소싱 서비스이며 공장·관세사가 아닙니다.</span>
+      <span><a href="../../">사이트로 돌아가기</a></span>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
