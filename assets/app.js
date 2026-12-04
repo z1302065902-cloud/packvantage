@@ -38,22 +38,21 @@
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-    const honey = form.querySelector('input[name="_honey"]');
+    const honey = form.querySelector('input[name="company_url"]');
     if (honey && honey.value) return;
 
     submit.disabled = true;
     if (status) { status.className = 'form__status'; status.textContent = copy.sending; }
 
     const data = Object.fromEntries(new FormData(form).entries());
+    data.form = 'rfq';
     try {
-      const res = await fetch('https://formsubmit.co/ajax/z1302065902@gmail.com', {
+      await fetch('https://script.google.com/macros/s/AKfycby_dHWmAZpg1kT2tDYQF0i3vUpGfVOPxDaaP0PWkkLTynmF-Dsuryv3l43gRRshPwCX/exec', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error('http_' + res.status);
-      const out = await res.json().catch(() => ({}));
-      if (out.success === 'false' || out.success === false) throw new Error('rejected');
       if (status) { status.className = 'form__status is-ok'; status.textContent = copy.ok; }
       form.reset();
     } catch {

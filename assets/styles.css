@@ -55,7 +55,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav a:hover::after { transform: scaleX(1); }
 .header-actions { display: flex; align-items: center; gap: 14px; }
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; font-size: 11px; letter-spacing: 0.06em; }
-.lang a { padding: 5px 9px; color: var(--muted); }
+.lang a { padding: 5px 9px; color: var(--muted); white-space: nowrap; }
 .lang a.is-on { background: var(--ink); color: var(--paper); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -242,6 +242,9 @@ h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(30px, 
 @media (max-width: 720px) {
   .nav { display: none; }
   .menu-btn { display: block; }
+  .header-actions { gap: 8px; }
+  .brand { font-size: 18px; }
+  .lang a { padding: 5px 7px; font-size: 10px; }
   .header-actions .btn { display: none; }
   .site-header.is-open .nav {
     display: flex; position: absolute; left: 0; right: 0; top: 72px;
