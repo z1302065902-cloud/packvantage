@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://z1302065902-cloud.github.io/packbridge/sitemap.xml
+Sitemap: https://z1302065902-cloud.github.io/packvantage/sitemap.xml
