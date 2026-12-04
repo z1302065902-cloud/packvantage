@@ -230,6 +230,32 @@ function sync() {
   $('mPayRef').textContent = invNo;
   $('mNote').textContent = $('note').value || '';
 }
+const SERVICE_DEFAULTS = {
+  'Supplier Shortlist': {
+    price: 199,
+    desc: 'Five vetted packaging factories, itemised quotes, MOQs, lead times and a written recommendation. Delivered within 10 business days of payment confirmation.'
+  },
+  'Sample Sprint': {
+    price: 399,
+    desc: 'Three shortlisted factories, sample follow-up in Chinese, consolidated courier and a written comparison. Sample and courier costs are billed at cost.'
+  },
+  'Full Sourcing': {
+    price: 499,
+    desc: 'Negotiation, PO, production follow-up, pre-shipment QC and shipping handover. Fee is 5% of order value, minimum $499; set the unit price to the agreed fee.'
+  },
+  'Factory Audit': {
+    price: 399,
+    desc: 'On-site or video factory audit: licence, ownership, equipment, capacity, sample review and a scored written report. Inspector travel is billed at cost.'
+  }
+};
+const serviceEl = $('service');
+serviceEl.addEventListener('change', () => {
+  const preset = SERVICE_DEFAULTS[serviceEl.value];
+  if (!preset) return;
+  $('price').value = preset.price;
+  $('desc').value = preset.desc;
+  sync();
+});
 document.querySelectorAll('#controls input, #controls select, #controls textarea').forEach((el) => {
   el.addEventListener('input', sync);
   el.addEventListener('change', sync);
